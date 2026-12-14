@@ -1,3 +1,5 @@
+> **HISTORICAL ONLY（2026-12-14）**：本目錄是 2026-10-05 WIN10 舊 Supervisor、guard、政策及驗證快照，原始程式與收據保留供稽核，不是現役可部署控制器。不得從此目錄安裝、復活舊 32 KB／全域 human_gate／quota helper／固定舊模型或舊權威快照。現行依 [根目錄 Human 工程最高憲法](../../README.md)。若原生讀回證明本機仍有相同 consumer，才針對實際現役實作做最小修正，不能把修改歷史備份當修復本機。
+
 # 2026-10-05 workflow guard integration and scoped-write closeout
 
 Captured: 2026-10-05T12:41:02+08:00 (Asia/Taipei)

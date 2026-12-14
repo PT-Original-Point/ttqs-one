@@ -1,8 +1,6 @@
-# TTQS ONE｜R12.2 現役指令索引（2026-11-18）
+# TTQS ONE｜歷史稽核、事故與舊指揮書（HISTORICAL ONLY）
 
-以下舊 R12（2026-10-26）、R11/R10 等報告僅為歷史事故/查核定位，雖保留原文，不再每次復工完整讀取或重執行歷史待辦。Human 已修改原生 GOAL 為 R12.2；現役 GitHub 瘦身規則見 AGENTS.md、04_CODEX_GOAL_24X7_EXECUTION.md、05_HOURLY_NATIVE_WAKE_RESUME.md。實際 Windows GOAL/排程/Worker 是否套用，須現場原生讀回，GitHub 文件不自證。
-
-合法可用的 W1 OpenCode v2 / W2 Antigravity CLI 應優先承擔可獨立驗收之撰稿與語意；Codex 主要負責唯一派工、Word/確定性 QA、整合及 GitHub 讀回。保留必要品質、SAMPLE/REAL、安全及真正 Human Gate。下方歷史的「最新」「優先」皆限當時觀測，並非目前派工主權。
+2026-12-14：下列內容是歷史工程證據與個別文件驗收案例，不是現役派工、排程、模型或復工規則。任何「最新」「現役」「必讀」「下一步」均限其原日期；不得重新導入舊 R11/R12、固定兩席、舊模型、等待週期及候選待辦。現行工程指揮只依 [根目錄 Human 工程最高憲法](../../README.md)，適用文件品質讀 01–03。原始歷史版本：[固定 commit 原件](https://github.com/PT-Original-Point/ttqs-one/blob/a3df7b09a3666f1dc02bd2e91a298ca3bcaac9ee/docs/ttqs-quality-20261016/06_EXTERNAL_AUDIT_AND_CONTINUATION_20261016.md)。本次未修改以下歷史本文。
 
 ---
 

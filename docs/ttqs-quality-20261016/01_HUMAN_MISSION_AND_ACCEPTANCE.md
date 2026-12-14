@@ -87,12 +87,12 @@ checkbox_id、indicator、page、requirement_summary、doc_id、document_genre�
 
 根因修復：受影響範圍依確切污染證據評估；從官方要求、可核實原始資料與專屬 Blueprint 重建，不能拿失敗 Word 或別份成品正文改標題。不要每遇缺陷就疊一套新 Validator/Bus/DB/多重人工 Gate。
 
-## 8. 自動長時作業的合法邊界
+## 8. 自動作業的合法邊界（2026-12-14 現行施工對齊）
 
 Human 2026-10-16 已要求：已批准的可逆 CANDIDATE 文件重建、獨立 QA、回收成果、修補缺陷繼續由 Codex/合格原生 Worker 自動進行，十件一批是非阻擋回報，不必逐批求准。若先前 pause=true，先從 OS/實際 Policy 定位其來源和作用範圍；Human 最新授權可解除舊控制對可逆候選施工的過時限制，**不能**自行解鎖正式送審、簽章、付款、Production、身份、OAuth/MFA 等真正保留的 Human Gate。
 - 長時 24/7 是合格 Windows 原生 Worker/OS Scheduler 的目標（有額度、服務可用與裝置運作前提）；ChatGPT Web/暫時對話不是 24/7 daemon。沒有實際 OS 存活與定時器 readback，不能說已啟動背景執行。
-- 一個 BUILD、一個 REVIEW，可並行不同文件；同一資料與 CURRENT/shared register 僅一個寫入 owner。先沿用專案已驗證工具，不因缺 Factory MCP 阻止本機。
-- 未見實質變更，L0 只做 hash/Git/原生事件，不浪費高階模型；配額或單個 Worker 故障只阻該 lane，其他 READY 工作繼續。
+- 依根目錄 [Human 工程最高憲法](../../README.md)，W1–W5 各六席、30 席為施工目標，全部可用代理先做不同文件；Astra 完成施工後動態接手非作者審查，不預留固定席。各入口按實際合法支援容量工作。同一文件與真正共享資料／CURRENT/shared register 僅一個有效寫入 owner。沿用既有合法工具，不因缺 Factory MCP 阻止本機。
+- 已完成的有效驗收沒有實質變更時只做必要 hash／原生事件讀回，不重驗；仍有合法待辦及可用容量就直接施工、審查與補位，不以沒有控制面變更阻止新文件。配額或單個 Worker 故障只阻該 lane，其他 READY 工作繼續。
 - 專案正式來源與候選新方向牴觸時標 SPEC_CONTROL_PLANE_REBASE_REQUIRED；舊權威為遷移證據，不是永久自鎖條件。
 
 ## 9. 合格完成定義
