@@ -22,7 +22,10 @@ function normalizeRepoPath(input) {
 }
 
 function trackedFiles() {
-  const raw = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' });
+  const raw = execFileSync('git', ['ls-files', '-z'], {
+    encoding: 'utf8',
+    maxBuffer: 128 * 1024 * 1024
+  });
   return raw.split('\0').filter(Boolean);
 }
 
