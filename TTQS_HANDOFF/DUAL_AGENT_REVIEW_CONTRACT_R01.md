@@ -1,55 +1,7 @@
-# TTQS_ONE Dual-Agent Review Contract R01 — 2026-10-03
+# HISTORICAL ONLY — 舊施工指令已退役
 
-## Architecture
-Single canonical writer + single independent semantic reviewer.
+2026-12-14 Human 現行 Mission 已取代此歷史執行指令。不得將本檔或其舊版載入為現役命令、准入、模型、配額、角色或排程政策。
 
-Codex owns BUILD, deterministic/static/layout gates, canonical queue/register/CURRENT/checkpoints.
-OpenCode owns independent semantic/usability review only.
+原用途及處置：舊固定 Codex builder／OpenCode reviewer 及 WAITING_OPENCODE_REVIEW 不作現在唯一審查路線；原 13 項語意／可用性品質、非作者、exact SHA 與無實質變動不重製仍依適用契約保留。既有 R01 exact-hash 審查證據須使用原始固定版本，不以本指標替換或宣稱失效。
 
-Canonical promotion pipeline:
-BUILD -> STATIC/LAYOUT/RECEIPT PASS -> WAITING_OPENCODE_REVIEW -> OPENCODE PASS -> PROMOTE CURRENT
-
-There is NO second mandatory Codex semantic acceptance gate. Codex may run diagnostics for repair, but builder/self-review never grants promotion.
-
-## Immutable artifact invariant
-CONTROL_PLANE_DEFECT != DOCUMENT_DEFECT.
-REVIEW_INFRA_DEFECT != DOCUMENT_DEFECT.
-WAITING_OPENCODE_REVIEW != CONTENT_FAIL.
-NO_CONTENT_OR_LAYOUT_CHANGE => DOCX_SHA_MUST_NOT_CHANGE.
-
-Control, queue, receipt, review-request, checkpoint, policy, or scheduler changes must be sidecar/control-plane only and must not resave DOCX.
-
-## Defect classes
-- CONTENT_DEFECT: exact body/content issue; may authorize targeted DOCX repair.
-- LAYOUT_DEFECT: exact pagination/table/font/layout issue; may authorize targeted DOCX repair.
-- CONTROL_PLANE_DEFECT: runtime/state/hash/parser/verifier/scheduler bug; repair control only.
-- REVIEW_INFRA_DEFECT: OpenCode invocation/auth/timeout/schema/bus issue; repair review infrastructure only.
-- TRANSIENT_EXECUTION_DEFECT: crash/timeout/lock/process issue; retry/queue-tail only.
-
-Only CONTENT_DEFECT or LAYOUT_DEFECT may mutate DOCX.
-
-## Review dimensions
-OpenCode must independently assess:
-1. exact TTQS requirement fit;
-2. correct document genre mechanics;
-3. title-blind identification;
-4. negative-neighbor rejection;
-5. substantive cross-document duplication;
-6. middle-school 30-second comprehension;
-7. association/operator direct usability;
-8. evaluator-facing professionalism;
-9. SAMPLE/REAL truth boundary;
-10. third-party fabrication;
-11. internal engineering-language pollution;
-12. unreasonable document inflation;
-13. blank/sparse/orphan-page evidence when reliably available.
-
-Verdict only:
-PASS | FAIL_REPAIRABLE | FAIL_SYSTEMIC
-
-FAIL requires exact locator + minimum repair.
-Every verdict binds deliverable_id + exact candidate SHA256 + review_contract_hash.
-
-## Human gate
-Human is not runtime relay.
-Only Mission/Spec change, real authority/SAMPLE-vs-REAL ambiguity, legal/signature/identity/OAuth/MFA, missing real-world prerequisite that materially changes deliverable, unresolved external side effect, or final acceptance may stop for Human.
+現行施工：[根目錄 Human 工程最高憲法](../README.md)、[AGENTS.md](../AGENTS.md)；適用文件品質依 01–03 和原始品質契約。歷史原件與 exact-SHA 證據保留於 [固定 commit 原文](https://github.com/PT-Original-Point/ttqs-one/blob/a3df7b09a3666f1dc02bd2e91a298ca3bcaac9ee/TTQS_HANDOFF/DUAL_AGENT_REVIEW_CONTRACT_R01.md)。

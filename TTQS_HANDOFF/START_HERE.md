@@ -1,27 +1,7 @@
-# TTQS ONE — Win10 Codex 接管
+# TTQS ONE｜施工入口已整合
 
-## Current facts
-- requirements: 157 total = 129 named + 28 unnamed Other BLOCKED.
-- planned DOCX: 142 via justified 1:N splits.
-- primary executor: Win10 Codex Local / 這台電腦.
-- Factory MCP / Win11 Factory: NOT a dependency for this mission.
-- DOCX is the primary artifact; full PDF/PNG generation is disabled by default.
+先讀 [根目錄 Human 工程最高憲法](../README.md) 與 [AGENTS.md](../AGENTS.md)，再按當前文件需要讀 [01–03 專屬施工契約與藍圖](../docs/ttqs-quality-20261016/)。
 
-## Work recovery authority
-- Wave005 R3 Blueprint Aligned, docs 0031–0040: current quality-epoch candidates; Human preview still pending.
-- Wave001–004: TAINTED_REBUILD_CANDIDATE. Bounded scan found old placeholder/blank-policy patterns in 40/40 docs.
-- Old Wave005: invalidated by Human finding.
-- Old Wave006: SUPERSEDED_TAINTED_DO_NOT_USE because it predates the corrected content policy.
+原 2026-10-02 Win10 接管、Wave005、10 件批次及「讀取 TTQS_HANDOFF/*.md」等指令已不再是現行入口。不要批次重讀歷史 handoff，不要使用歷史 checkpoint 決定現在的隊列、模型或授權；僅在相關事故或 exact-SHA 歷史證據需要時查閱。所有已核實可用的 Worker 直接施工、交叉審查、返工與補位。
 
-## First action
-1. Use Local / 這台電腦, not Codex Cloud, for the persistent DOCX workspace.
-2. Read root AGENTS.md and TTQS_HANDOFF/*.md.
-3. Locate the existing TTQS corpus / synced Google Drive central store.
-4. Preserve Wave005 R3 only as a quality-height reference, never as a body template.
-5. Rebuild tainted/superseded docs FROM_SOURCE_ONLY using the exact requirement + Blueprint + official sources.
-6. Run 10-document autonomous batches; checkpoint deltas only; no Human heartbeat.
-7. Continue automatically unless a true Human Gate fires.
-
-Existing Drive central store:
-TTQS ONE｜全系統文檔總庫
-folder_id=1u9QCArf2EFdSrOwv7Rdvy6JQDrPcFHAD
+[原始歷史接管文件](https://github.com/PT-Original-Point/ttqs-one/blob/a3df7b09a3666f1dc02bd2e91a298ca3bcaac9ee/TTQS_HANDOFF/START_HERE.md)

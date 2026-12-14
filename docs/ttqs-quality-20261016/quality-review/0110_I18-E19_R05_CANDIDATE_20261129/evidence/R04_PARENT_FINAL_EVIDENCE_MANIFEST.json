@@ -1,0 +1,136 @@
+{
+  "schema": "TTQS_ONE_R12_3_ISOLATED_CANDIDATE_EVIDENCE_MANIFEST_V1",
+  "project_id": "TTQS_ONE",
+  "doc_id": "0110",
+  "revision": "R04_TABLE23_HEADER_LINK_20261129",
+  "status": "ISOLATED_CANDIDATE_STATIC_AND_NATIVE_VISUAL_EVIDENCE_READY_FOR_DOT_REVIEW",
+  "parent_chain": [
+    {
+      "sha256": "e65f50f448e9ca846ca6d8b7e7edabff1b5febc0daba2f7d5ccdbb5b54e83227",
+      "role": "Dot-held exact candidate"
+    },
+    {
+      "sha256": "f8c206c0a7571d1c893d445a23eb5c573ba45bb250f36fe620882cb8bfa8b7d1",
+      "role": "isolated R03; visual hold due Table 23 orphan"
+    },
+    {
+      "sha256": "1289b5e9159fcc517caa43bd024549873383e5da96e99f791da6f25e1e146b6a",
+      "role": "isolated R04 candidate"
+    }
+  ],
+  "candidate": {
+    "path": "0110__問卷調查及課後行動計畫評估表等顯示目標客戶及_可直接使用成品_R04.docx",
+    "sha256": "1289b5e9159fcc517caa43bd024549873383e5da96e99f791da6f25e1e146b6a",
+    "bytes": 72810
+  },
+  "parent_docx": {
+    "path": "0110__問卷調查及課後行動計畫評估表等顯示目標客戶及_可直接使用成品.docx",
+    "sha256": "f8c206c0a7571d1c893d445a23eb5c573ba45bb250f36fe620882cb8bfa8b7d1",
+    "bytes": 72779
+  },
+  "scoped_delta": {
+    "requested": "Table 23 heading/header linked to first data row E-1; no text/value/font/size changes.",
+    "layout_delta_sha256": "a58792538628196d935e63dbb62f1c3928d86cf597600d9022cf8579eee0e99c",
+    "changed_package_part": "word/document.xml",
+    "added_keepNext_paragraphs": 2,
+    "repeating_header_preserved": true,
+    "row_cantSplit_preserved": true,
+    "normalized_tree_equals_parent_after_removing_two_new_keepNext": true
+  },
+  "attachments": [
+    {
+      "role": "archived parent signin_sample.csv",
+      "path": "archive_parent_bytes/signin_sample.csv",
+      "sha256": "0d1611ccc8199a4c37e0bdb6af5ffb3d7ca9d17f0391c4699ffc6cc8a0225bc1",
+      "bytes": 4031
+    },
+    {
+      "role": "archived parent replacement register",
+      "path": "archive_parent_bytes/signin_sample_synthetic_replacement.csv",
+      "sha256": "8f0f177e55ffc967222a3f0437ca03cabe02e626e99237e83fd07d5f5d07001d",
+      "bytes": 68125
+    },
+    {
+      "role": "corrected source sample attachment",
+      "path": "signin_sample.csv",
+      "sha256": "6157b8136b9867238a3453f8783e38454a3777d74d351f936126d79506189df4",
+      "bytes": 4031,
+      "baseline_records": 8,
+      "correct_period": "BASELINE_D_MINUS29_TO_D0",
+      "source_numeric_and_status_values_changed": false
+    },
+    {
+      "role": "corrected synthetic replacement register attachment",
+      "path": "signin_sample_synthetic_replacement.csv",
+      "sha256": "4ed251aadaaf36902d5605db86ab09798f49e31fa688d1914ad7a0eeb4a305e9",
+      "bytes": 68125,
+      "rows": 192,
+      "locator_consistency": "192/192",
+      "corrected_period_column_cells": 64,
+      "corrected_period_synthetic_value_cells": 8,
+      "rows_affected": 64
+    }
+  ],
+  "unchanged_registers": [
+    {
+      "path": "synthetic_replacement_register_0110_R02_static_successor.csv",
+      "sha256": "ea67f00e50c45b5d972aeb5da3f41d83c409e140fe744499be0ec7a0e995e24d",
+      "rows": 249
+    },
+    {
+      "path": "synthetic_identifier_alias_register_0110_R02.csv",
+      "sha256": "57a07201c48e224014c2f68ff43432dac0b42b3a98a82d2a0e024120a58ca626",
+      "rows": 3
+    }
+  ],
+  "exact_input_disposition": {
+    "dot_hold_receipt": "DOT_0110_E65F_EXACT_GATE_AND_NATIVE_VISUAL_HOLD_20261129.json",
+    "sha256": "e70e8455f3761accc4eb460ea7b68c4b3caea7d508cbb41ad0e87dd544795241"
+  },
+  "static_gate": {
+    "path": "QUALITY_GATE_V2_R04_STATIC_RECEIPT_FINAL.json",
+    "sha256": "9f7ca0b5378518347ac987bd73c0705c403ecb6721562517c53d0db704ece3e7",
+    "status": "PASS_STATIC",
+    "hard_fail": [],
+    "warnings": [],
+    "gate_script_sha256": "f92c2157e30d1a3ad4e106e224932e9eeb3222969971a11bc30e2b1b38632328"
+  },
+  "build_receipt": {
+    "path": "INTEGRATOR_0110_R04_BUILD_RECEIPT.json",
+    "sha256": "3578571bd9942e2b33ba190fe188eede2cef90e186a7556f70f21ba685c0158a"
+  },
+  "package_binding": {
+    "path": "R04_ATTACHMENT_SHA_AND_LOCATOR_BINDING.json",
+    "sha256": "b64af40eb2667a35e41d8badf4a871d2a09f49f393f20dd2d3da151439237e8a"
+  },
+  "native_word_visual": {
+    "receipt_path": "R04_NATIVE_PAGE_DELTA_AND_VISUAL_RECEIPT.json",
+    "receipt_sha256": "7fa08120c53cb531f18ad7da543d6bd985e2dca209b1ac924cbe4ce057c10407",
+    "native_pdf_sha256": "583a7d6ae928a2829675a60ac40fb211626d6a21b626e3b63acec091827cfa22",
+    "native_pdf_bytes": 923687,
+    "pages": 29,
+    "native_word_receipt_sha256": "0aaf70551febe7f62b0e3eb029a5969c69ec3e7149f48606a47dfe3b382e3c47",
+    "page_pixel_comparison_sha256": "fde7a344803e7d686a6b4cb1f75bdc5dda6cb4fef01b6562cd537c8f46a0cf9a",
+    "status": "LOCAL_VISUAL_DELTA_CHECKED_PENDING_DOT_EXACT_SHA_REVIEW"
+  },
+  "page_evidence": {
+    "png_count": 29,
+    "contact_sheet_count": 5,
+    "page20_sha256": "e8adecf58873f73649efc2f5114fd31bb14247468b048b0f354f93755e0a8ac7",
+    "page21_sha256": "ddf27f3fc80e8b2fec67e1a2cc80aa7d4b31c3c1ee84d8e61eb2e575b713b37e"
+  },
+  "residual": {
+    "docprops_declared_pages": 26,
+    "native_word_pages": 29,
+    "pdf_pages": 29,
+    "note": "Static gate passed and this scoped candidate did not alter docProps; Dot should determine whether this metadata count difference is a separate contractual blocker."
+  },
+  "boundaries": {
+    "full_quality_acceptance": "NOT_GRANTED",
+    "dot_decision": "PENDING",
+    "real_status": "UNKNOWN/HOLD",
+    "formal_acceptance": "NOT_GRANTED",
+    "shared_write": false,
+    "github_write": false
+  }
+}

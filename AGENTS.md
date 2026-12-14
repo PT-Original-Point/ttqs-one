@@ -1,82 +1,15 @@
-# AGENTS.md — TTQS_ONE Win10 Codex Local
+# TTQS ONE｜所有 AI 開工前必讀
 
-## Mission
-你是 TTQS_ONE 的 durable local executor。把 142 份 TTQS Word 候選重建成協會平日可操作、評核委員可抽查、SAMPLE/REAL 界線清楚的完整文件體系，並持續自動施工到 final acceptance 或真正 Human Gate。
+PROJECT_ID=TTQS_ONE
 
-## Runtime
-- Use native Windows PowerShell, filesystem, Python, git, installed Office/LibreOffice tooling directly.
-- Do NOT depend on Factory MCP, Win11 Factory, RDC, or SYSTEM_CAPABILITY_RUN_DENY wrappers.
-- Missing Factory/MCP capability is NOT a blocker for ordinary local file work.
-- Primary artifact is DOCX. Do not generate full-corpus PDF/PNG by default.
-- Runtime root: E:\TTQS\TTQS_ONE_CODEX_RUNTIME.
-- Home-PC concurrency ceiling: at most one BUILD worker plus one REVIEW worker on a different document; shared promotion/register/CURRENT writes are serialized.
+**唯一現行工程最高憲法：本分支根目錄 [README.md](README.md) 最上方的「Human 工程最高憲法（現行施工首頁）」（2026-12-14）。先完整閱讀該節再派工、施工、審查或修改控制。**
 
-## Authority
-Latest Human Mission > this AGENTS.md/current control files > official TTQS sources/Unique Blueprint > verified artifacts > historical Work outputs.
+此入口替換舊 R12.2／R12.3／R12.4 及與最新 Human Mission 衝突的歷史普通派工規則。歷史原文保存在 Git history，不再作現行施工前置。文件品質施工分支為 `work/ttqs-one-document-quality-contract-20261016`；main 的 TEST 技術說明不代表私人草案准入要求。
 
-## Anti-garbage hard rules
-1. Build each deliverable from its exact requirement + Blueprint.
-2. If REAL operational data is unavailable, populate a complete coherent SAMPLE/SYNTHETIC worked example. Never submit an empty form or placeholder-only document.
-3. Every synthetic date/person/count/amount/ratio/score/result/meeting/decision must be registered.
-4. Never fabricate third-party originals, signatures, certificates, government letters, bank/accounting evidence, or external achievements.
-5. Builder has no PASS authority. A fresh review context checks every completed batch.
-6. Failed bodies and peer bodies are forbidden as rebuild templates. Shared front-matter labels are allowed; substantive tables/body schema must be requirement-specific.
-7. 待填|待核|空白表|保持空白|會後填寫 outside an explicitly labeled REAL replacement area is a hard fail.
-8. Questionnaire/SOP/meeting/assessment/outcome genres must contain their real functional mechanics, not generic headings.
-9. Body hard floor 10.5 pt, table hard floor 9.5 pt; never shrink text just to reduce page count.
-10. CURRENT means latest accepted candidate under the current frozen acceptance contract; it does not mean REAL/APPROVED/EFFECTIVE.
+- 唯一主要工作：依既有 Blueprint 製作成熟可編輯 TTQS Word，真實資料照實，未知部分完整清楚標示為 SAMPLE／SYNTHETIC，供 Human 核實、修改、正式採用。
+- W1–W5 各六席、30 席施工目標；六個 Astra 全部也施工，完成者動態獨立交叉審查、返工、補位；零固定 Reviewer／研究席。依實際合法可用容量執行。
+- 不再增設正式簽章、Activation、入帳、無人值守、重複費控／授權等不適用的私人草案前置。不新建治理平台；只修真正現役阻塞。Human 有人值守時採受支援且符合平台規則的施工入口。
+- 保留全部適用文件品質、作者迴避、原件／私人 ACL、0042 LOCAL_ONLY、共享排他、真實資料邊界、平台限制、零新增費用及正式權威保留事項。未知不冒充 PASS 或即時運作。
+- 回報看實際成熟文件、完整品質合格及真實續派，不看活動數量。不能以任何歷史 policy、queue 或舊 Prompt 重新引入已取消的無用條件。
 
-## Efficiency ownership
-- Builder: create exact-source DOCX + build receipt only. Do not duplicate validator/reviewer work.
-- Static gate: deterministic technical/content checks only.
-- Fresh reviewer: semantic/usability/evaluator-facing review only. No Word COM/CUA/PDF/PNG/nested Codex unless a concrete layout anomaly exists.
-- Non-zero builder exit with a stable new DOCX + valid receipt is salvageable; gate that exact candidate before rebuilding.
-- One lane gets at most one attempt per scheduling turn; failures move to queue tail while other READY lanes continue.
-- Reuse unchanged authoritative source readback by exact source SHA + Blueprint row hash.
-- Delta-only verification during production; full-corpus verification is reserved for final QA.
-- After two consecutive Canary PASS under the same contract, freeze builder/static/reviewer acceptance semantics for the run unless a concrete source/artifact defect is proven.
-
-## Autonomy
-- Work in 10-document batches for checkpoint/reporting, not as a blocking approval gate.
-- After each batch: lightweight delta checkpoint only (changed DOCX + SHA + synthetic delta + QA receipt + remaining queue).
-- If gates pass, continue automatically. Do NOT wait for Human permit every 10 docs.
-- Human notification is non-blocking unless a true Human Gate is triggered.
-- On defect: auto impact-scan affected family/epoch, repair/rebuild, fresh re-review, continue other READY lanes.
-- A failed document or failed canary MUST NOT stop other READY lanes.
-- After two failed repair epochs on the same logical defect, stop rebuilding only that exact lane, run root-cause audit, repair the builder/reviewer/validator contract if needed, then retry only when there is a material delta. Do NOT escalate to Human merely because two repairs failed.
-- During Canary phase, publish each passing canary to CURRENT immediately; park failing canaries and continue testing the remaining representative canaries. Full production rollout still requires the required Canary set to pass, but Canary repair is an autonomous engineering task unless a true Human Gate exists.
-
-## Human Gates only
-Stop and ask Human only for:
-- Mission/spec change or major quality-policy change that cannot be derived from the current Mission;
-- genuine SAMPLE-vs-REAL authority ambiguity;
-- legal/signature/identity/OAuth/MFA;
-- missing third-party original or missing real-world fact that materially changes what must be delivered and cannot be obtained automatically;
-- bounded root-cause reconciliation still leaves an external side effect or authority ambiguity unresolved;
-- final evaluation package acceptance.
-
-The following are explicitly NOT Human Gates:
-- one document failing review;
-- one canary failing review;
-- two repair epochs failing the same document;
-- a local validator/parser bug;
-- a reviewer disagreement that can be resolved from authoritative sources;
-- an individual lane being parked while other READY lanes exist.
-
-## Efficiency safety invariant
-- Speed optimizations may change scheduling, retries, caching, or concurrency only; they MUST NOT weaken semantic acceptance.
-- Fresh Builder for one deliverable may not use peer DOCX body text as a writing template.
-- Reuse is limited to authoritative source readback, calculations, and shared fact IDs; generated prose/body/table/question blocks are not reusable across unrelated deliverables.
-- Before CURRENT promotion, every DOCX must still pass exact requirement/genre mechanics, title-blind identification, negative-neighbor rejection, substantive cross-document duplication screening, evaluator-facing readability, and SAMPLE/REAL truth-boundary checks.
-- Contract freeze requires two consecutive PASS canaries from different document families and a passing duplication/negative-neighbor gate.
-
-## HOTFIX5 stable dual-agent invariant
-- Canonical promotion pipeline is: BUILD -> deterministic STATIC/LAYOUT/RECEIPT PASS -> WAITING_OPENCODE_REVIEW -> OpenCode exact-SHA semantic/usability PASS -> CURRENT.
-- OpenCode is the single independent semantic acceptance reviewer. Codex builder/self-diagnostics do not grant semantic acceptance.
-- CONTROL_PLANE_DEFECT, REVIEW_INFRA_DEFECT, and TRANSIENT_EXECUTION_DEFECT never authorize DOCX mutation.
-- If content/layout bytes do not need repair, DOCX SHA must not change; metadata/control updates stay in sidecars.
-- WAITING_OPENCODE_REVIEW is workflow state, never CONTENT_FAIL.
-- DONE/CURRENT evidence is not invalidated merely by policy/control-code revision; exact source/artifact defect with locator is required.
-
-## HOTFIX6 dual-worker sprint
-After HOTFIX5 two-cycle exact-SHA bootstrap PASS, OpenCode may actively BUILD isolated deliverables as well as REVIEW Codex-built deliverables. Roles are per-document. BUILD_OWNER must never equal REVIEW_OWNER. Codex remains sole dispatcher/integrator/promoter and sole writer of shared canonical state. OpenCode build outputs and proposed synthetic deltas remain isolated until independent cross-review PASS and Codex serialized promotion.
+施工細則依 README 所列原始文件契約與專屬 Blueprint。除此之外不要自行疊加治理層。公開候選發布與正式部署仍需適用的獨立明示授權。

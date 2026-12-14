@@ -1,43 +1,7 @@
-# R04 HOTFIX5 — STABLE DUAL-AGENT PIPELINE — 2026-10-03
+# HISTORICAL ONLY — 舊施工指令已退役
 
-This supersedes HOTFIX3/HOTFIX4 runtime behavior where they conflict, while preserving all verified artifacts, CURRENT files, queue history, checkpoints, and Human Mission.
+2026-12-14 Human 現行 Mission 已取代此歷史執行指令。不得將本檔或其舊版載入為現役命令、准入、模型、配額、角色或排程政策。
 
-## Root-cause correction
-The previous architecture duplicated semantic acceptance inside Codex and OpenCode, allowing WAITING_EXTERNAL_REVIEW/control bugs to be misclassified as document defects. This caused self-generated SHA churn and repeated repair/audit loops.
+原用途及處置：舊固定一 BUILD／一 OpenCode REVIEW、Round A/B 與全域 mutation freeze 不作普通私人草案准入；控制／審查基礎設施缺陷不是 DOCX 缺陷、無實質變動不重製，仍保留。
 
-HOTFIX5 deletes that duplication.
-
-## Stable pipeline
-Codex = only canonical builder/control owner.
-OpenCode = only independent semantic/usability acceptance reviewer.
-
-Pipeline:
-BUILD -> STATIC/LAYOUT/RECEIPT PASS -> immutable exact candidate SHA -> WAITING_OPENCODE_REVIEW -> OpenCode exact-SHA verdict -> PASS promotes / FAIL repairs exact scope.
-
-No mandatory Codex semantic acceptance gate remains between static pass and OpenCode review.
-
-## Hard invariants
-- CONTROL_PLANE_DEFECT != DOCUMENT_DEFECT.
-- REVIEW_INFRA_DEFECT != DOCUMENT_DEFECT.
-- WAITING_OPENCODE_REVIEW != CONTENT_FAIL.
-- NO_CONTENT_OR_LAYOUT_CHANGE => DOCX_SHA_MUST_NOT_CHANGE.
-- Control metadata changes never resave DOCX.
-- DONE/CURRENT artifacts are not reopened merely because policy/runtime/control code changed; only concrete source/artifact defect with exact locator invalidates covered evidence.
-- self-generated SHA changes never reset churn counters.
-- repeated same logical repair >=2 without exogenous material delta trips CHURN_FUSE; repair control/root cause only and continue other READY lanes.
-- one BUILD + one OpenCode REVIEW max; shared writes serialized.
-- no visible console/focus stealing.
-- no full-corpus PDF/PNG.
-
-## Two-cycle bootstrap acceptance
-Before normal production resumes:
-1. pause future supervisor triggers;
-2. freeze DOCX mutation;
-3. patch/reconcile control plane;
-4. use two already-stable candidates from different families without changing their bytes;
-5. prove exact-SHA request -> headless OpenCode -> exact-SHA verdict -> Codex consume;
-6. zero Human relay, zero visible windows, zero duplicate requests, zero DOCX SHA changes caused by control work;
-7. then re-enable hidden supervisor and normal queue.
-
-## Quality
-The review contract is TTQS_HANDOFF/DUAL_AGENT_REVIEW_CONTRACT_R01.md and is mandatory for OpenCode.
+現行施工：[根目錄 Human 工程最高憲法](../README.md)、[AGENTS.md](../AGENTS.md)；適用文件品質依 01–03 和原始品質契約。歷史原件與 exact-SHA 證據保留於 [固定 commit 原文](https://github.com/PT-Original-Point/ttqs-one/blob/a3df7b09a3666f1dc02bd2e91a298ca3bcaac9ee/TTQS_HANDOFF/R04_HOTFIX5_STABLE_DUAL_AGENT_PIPELINE_20261003.md)。

@@ -124,3 +124,49 @@ test('--check fails closed when committed manifest is stale', () => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /GENERATED_MANIFEST_MISMATCH/);
 });
+
+test('pre-push verifies distinct outgoing commits, not the index, and installer preserves hook bytes', (t) => {
+  const cwd = initRepo();
+  const remote = fs.mkdtempSync(path.join(os.tmpdir(), 'ttqs-push-remote-'));
+  t.after(() => { fs.rmSync(cwd, { recursive: true, force: true }); fs.rmSync(remote, { recursive: true, force: true }); });
+  git(remote, ['init', '--bare', '-q']);
+  for (const dir of ['scripts', '.githooks', 'release']) fs.mkdirSync(path.join(cwd, dir));
+  for (const rel of ['scripts/generate-manifest.mjs', '.githooks/pre-push']) {
+    fs.copyFileSync(path.join(repoRoot, rel), path.join(cwd, rel));
+  }
+  const hook = path.join(cwd, '.githooks', 'pre-push');
+  const hookBytes = fs.readFileSync(hook);
+  execFileSync(process.execPath, [path.join(repoRoot, 'scripts', 'install-git-hooks.mjs')], { cwd });
+  assert.deepEqual(fs.readFileSync(hook), hookBytes);
+  assert.equal(git(cwd, ['config', 'core.hooksPath']).trim(), '.githooks');
+  git(cwd, ['add', '.githooks', 'scripts']);
+  const refresh = () => {
+    node(cwd, ['--index', '--manifest-out', 'release/MANIFEST.sha256', '--self-out', 'release/MANIFEST.sha256.sha256']);
+    git(cwd, ['add', 'release']);
+  };
+  refresh();
+  git(cwd, ['commit', '-qm', 'valid manifest']);
+  const good = git(cwd, ['rev-parse', 'HEAD']).trim();
+  const push = (...refs) => spawnSync('git', ['push', '-q', remote, ...refs], { cwd, encoding: 'utf8' });
+
+  fs.writeFileSync(path.join(cwd, 'a.txt'), 'unrelated staged bytes\n');
+  git(cwd, ['add', 'a.txt']);
+  assert.notEqual(node(cwd, ['--index', '--check'], false).status, 0);
+  const valid = push('HEAD:refs/heads/one', 'HEAD:refs/heads/two');
+  assert.equal(valid.status, 0, valid.stderr);
+  assert.equal((valid.stderr.match(/"status": "PASS"/g) || []).length, 1);
+  assert.equal(git(remote, ['rev-parse', 'refs/heads/one']).trim(), good);
+  assert.equal(git(remote, ['rev-parse', 'refs/heads/two']).trim(), good);
+
+  git(cwd, ['commit', '-qm', 'stale manifest']);
+  refresh();
+  node(cwd, ['--index', '--check']);
+  const invalid = push('HEAD:refs/heads/one');
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /GENERATED_MANIFEST_MISMATCH/);
+  assert.equal(git(remote, ['rev-parse', 'refs/heads/one']).trim(), good);
+
+  const deletion = push(':refs/heads/two');
+  assert.equal(deletion.status, 0, deletion.stderr);
+  assert.notEqual(spawnSync('git', ['show-ref', '--verify', '--quiet', 'refs/heads/two'], { cwd: remote }).status, 0);
+});
